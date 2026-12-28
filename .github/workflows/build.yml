@@ -5,16 +5,13 @@
       - name: Unzip project
         run: unzip -o sapo2_2.zip
 
-      - name: Activate Unity License
-        uses: game-ci/unity-activate@v2
+      - name: Build Android APK
+        uses: game-ci/unity-builder@v4
         env:
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-          UNITY_TOTP_KEY: ${{ secrets.UNITY_TOTP_KEY }}
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-
-      - name: Build Android APK
-        uses: game-ci/unity-builder@v4
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }} # Or UNITY_LICENSE if on 2022.3
         with:
           targetPlatform: Android
           versioning: None
+
