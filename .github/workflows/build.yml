@@ -1,5 +1,5 @@
 name: Get Activation File
-on: [workflow_dispatch]
+on: [push, workflow_dispatch]
 jobs:
   request:
     runs-on: ubuntu-latest
